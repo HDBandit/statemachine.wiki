@@ -2,7 +2,7 @@ Proyecto de concepto sobre la creación de objetos de dominio con gestión de es
 
 Queremos diseñar un objeto de dominio llamado Order, que tiene un estado. A este estado se le pueden aplicar transiciones llevándolo a otro estado. En la siguiente imágen se observa todos los estados y transiciones que soporta nuestro objeto Order.
 
-![Nuestra máquina de estados](https://github.com/HDBandit/statemachine/blob/master/Captura%20de%20pantalla%202016-03-17%20a%20las%2013.11.25.png)
+![Ejemplo máquina de estados](https://raw.githubusercontent.com/HDBandit/statemachine/master/statemachine.jpg)
 
 
 Una vez tenemos definido nuestra máquina de estados, implementamos nuestra factoria para obtener máquina de estados para el objeto Order. Esta factoría configura todas las transiciones posibles y sus listeners asociados a cada estado, tal como se aprecia en el siguiente código.
