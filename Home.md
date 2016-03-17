@@ -69,3 +69,61 @@ public class Order {
     }   
 }
 ```
+
+## Detalles de implementación
+
+Hemos creado esta interface FSM, que define el comportamiento estándard de una FSM. Está parametrizada para que se pueda definir el tipo del evento y el tipo del estado.
+
+```java
+public interface FSM <E, S> {
+    
+    void sendEvent(E event);
+    
+    S getStatus();
+
+}
+```
+
+Y hemos hecho una implementación base del contrato.
+
+```java
+public class StandardFSM<E, S> implements FSM<E, S>{
+    
+    private Set<Transition<E, S>> transitions;
+    private HashMap<S, List<ActionListener>> actionListeners;
+    private S status;
+    
+    public StandardFSM(Set<Transition<E, S>> transitions) {
+        this.transitions = transitions;
+    }
+    
+    public StandardFSM(S status, Set<Transition<E, S>> transitions) {
+        this.transitions = transitions;
+        this.status = status;
+    }
+    
+    public void registerActionListener(S status, ActionListener actionListener) {
+        if (!actionListeners.containsKey(status)) {
+            actionListeners.put(status, new ArrayList<>());
+        }
+        actionListeners.get(status).add(actionListener);
+    }
+
+    @Override
+    public void sendEvent(E event) {
+        for (Transition<E, S> transition : transitions) {
+            if (transition.getFrom().equals(status) && transition.getEvent().equals(event)) {
+                this.status = transition.getTo();
+                actionListeners.get(this.status).stream().forEach(a -> a.action());
+                return;
+            }
+        }
+        throw new IllegalArgumentException(String.format("No transition defined from status: %s with event: %s", status, event));
+    }
+
+    @Override
+    public S getStatus() {
+        return status;
+    }  
+}
+```
